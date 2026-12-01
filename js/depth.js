@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var W = window, D = document, H = D.documentElement;
-  var reduced = function () { return W.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var reduced = function () { return false; };   /* la página se ve y se mueve igual con o sin "reducir movimiento" (decisión de Cris) */
   var on = function () { return H.classList.contains("dp"); };
   var lang = function () { return (H.lang || "es").slice(0, 2) === "en" ? "en" : "es"; };
   var $ = function (s, r) { return (r || D).querySelector(s); };

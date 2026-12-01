@@ -111,7 +111,6 @@
 }
 .svc{transition:border-color .2s,transform .2s}
 .svc:hover{border-color:var(--sand);transform:translateY(-2px)}
-@media (prefers-reduced-motion:reduce){.gal .gi img,.band .bi img,.pk-ph img,.op-pics img,.svc{transition:none!important;transform:none!important}}
 
 /* ---- redes con íconos ---- */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -475,7 +474,6 @@ html{scroll-padding-top:88px;scroll-padding-bottom:84px}
 #s3 .legend i.x::after{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-radius:50%;background:#C98B7E}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #s3 .day.free{background:#5C5E47;color:#E6E8D2}}
 :root[data-theme="dark"] #s3 .day.free{background:#5C5E47;color:#E6E8D2}
-@media (prefers-reduced-motion:reduce){#s3 .day{transition:none;animation:none!important}}
 #s3 .legend i{border-radius:50%!important}
 #s3 .legend i:not(.x):not(.s){background:#ECEDE0!important;border:0!important}
 #s3 .legend i.s{background:linear-gradient(135deg,#8B8F6B,#5F6347)!important;border:0!important}
@@ -563,21 +561,19 @@ a.need:hover .need-go{transform:translateX(6px)}
 .steps4 li::before,.steps4 .n{font-family:var(--display)!important;font-weight:300!important}
 
 /* Profundidad: las fotos se mueven a otro ritmo que el texto (paralaje) */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   @supports (animation-timeline:view()){
     .mf-pic img,.ct-pic img,#portafolio .gi.big img{animation:drift linear both;animation-timeline:view();animation-range:entry 0% exit 100%;transform-origin:center}
     @keyframes drift{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)}}
   }
 }
 .mf-pic,.ct-pic{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.hero #ph-hero,.hero #ph-hero img,.hero #ph-hero video,.hero .copy>*{animation:none!important}}
 
 /* ===== Momentos (taste-skill) + capa de hover (Emil Kowalski) — 14 nov ===== */
 /* word-highlight: la frase se entinta con el scroll */
 .mo-wh .mo-w{color:color-mix(in oklab,var(--fg) 28%,var(--bg));transition:color 160ms ease}
 .mo-wh .mo-w.is-on{color:var(--fg)}
 .mo-wh em .mo-w.is-on{color:#9C8277}
-@media (prefers-reduced-motion:reduce){.mo-wh .mo-w{color:var(--fg)}.mo-wh em .mo-w{color:#9C8277}}
 
 /* photo-chapters en Servicios */
 #servicios.pc-ready #svcs{display:none!important}
@@ -735,7 +731,7 @@ body>footer{border-top:0!important;padding-top:clamp(8px,2vw,24px)!important}
   .hero.hx .facts span{font-size:.78rem}
 }
 /* entrada de la portada (una sola vez al cargar) */
-@media (prefers-reduced-motion:no-preference){
+@media all{
   .hero.hx #ph-hero{animation:none}
   .hero.hx .copy>*{animation:hx-rise .9s var(--ease-out) both}
   .hero.hx .copy>*:nth-child(1){animation-delay:.25s}
@@ -746,7 +742,6 @@ body>footer{border-top:0!important;padding-top:clamp(8px,2vw,24px)!important}
   .hero.hx .copy>*:nth-child(6){animation-delay:.75s}
 }
 @keyframes hx-img{from{clip-path:inset(6% 4% 0 4%);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:none}}
-@media (prefers-reduced-motion:reduce){.hero.hx #ph-hero,.hero.hx .copy>*{animation:none!important}}
 @media (max-width:700px){.ft-word span{display:table}}
 .dc-ic svg{width:22px!important;height:22px!important;stroke-width:1.4}
 #extras .xrow[data-k=staging]{--ac:#B4843F;--ac-bg:#F6EAD6}
@@ -849,7 +844,6 @@ section[id]{scroll-margin-top:0!important}
 .date-opt{margin:0;color:var(--olive-ink);font-weight:500}
 .sum .tot b small{font-family:var(--body);font-size:.72rem;font-weight:400;color:var(--muted);letter-spacing:0;margin-right:2px}
 .stickybar b small{font-size:.7rem;font-weight:400;opacity:.8}
-@media (prefers-reduced-motion:reduce){.pc,.ps,.ps::before{transition:none}.pc:active,.ps:active{transform:none}}
 
 /* ===================== 18 nov (tarde): observaciones de Cris ===================== */
 
@@ -869,7 +863,6 @@ a.need .need-ic{width:44px;height:44px}
 /* Portafolio: la foto grande también se acerca al pasar el cursor (su movimiento de scroll usa transform; esto usa scale) */
 .gal .gi.big img{transition:transform .6s cubic-bezier(.2,.7,.2,1),scale .7s cubic-bezier(.2,.7,.2,1)}
 .gal .gi.big:hover img{scale:1.05}
-@media (prefers-reduced-motion:reduce){.gal .gi.big:hover img{scale:1}}
 
 /* Testimonios como globos de mensaje */
 #testimonios .quotes{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)!important;border-top:0!important;align-items:start}

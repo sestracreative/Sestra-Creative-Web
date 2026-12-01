@@ -348,7 +348,7 @@
     fig.classList.add("op-vid");
     fig.innerHTML = '<video class="a" muted loop playsinline preload="none" poster="assets/op-marina-poster.webp?v=2" aria-hidden="true"><source src="assets/op-marina.mp4?v=2" type="video/mp4"></video>';
     var v = fig.querySelector("video");
-    if ("IntersectionObserver" in W && !(W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    if ("IntersectionObserver" in W) {
       new IntersectionObserver(function (en) { if (en[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }, { threshold: 0.25 }).observe(fig);
     }
     w.insertBefore(g, form); left.appendChild(form); g.appendChild(left); g.appendChild(fig);
@@ -407,7 +407,7 @@
   var adPauseUntil = 0;
   function adPause() { adPauseUntil = performance.now() + 8000; }
   function autoCompare() {
-    if (!W.requestAnimationFrame || (W.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (!W.requestAnimationFrame) return;
     var box = $("antes-despues"); if (!box) return;
     var ba = $("ad-ba");   /* solo se pausa si se toca el deslizador, no al cambiar de foto */
     ["pointerdown", "touchstart", "keydown", "input"].forEach(function (ev) { ba.addEventListener(ev, function (e) { if (!(e.target.closest && e.target.closest(".ad-left"))) adPause(); }, { passive: true }); });

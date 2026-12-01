@@ -2,11 +2,11 @@
    1) word-highlight: la frase de "Cómo trabajamos" se entinta palabra por palabra con el scroll.
    2) photo-chapters: Servicios se cuenta con fotos a todo el ancho; cada foto se descubre desde abajo
       sobre la anterior y el panel cambia de capítulo.
-   Sin script o con movimiento reducido: todo queda visible y quieto. */
+   Sin script: todo queda visible y quieto. */
 (function () {
   "use strict";
   var W = window, D = document;
-  var reduced = function () { return W.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+  var reduced = function () { return false; };   /* la página se ve y se mueve igual con o sin "reducir movimiento" (decisión de Cris) */
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
 
@@ -285,5 +285,5 @@
   W.addEventListener("scroll", function () { if (!ticking) { ticking = true; W.requestAnimationFrame(frame); } }, { passive: true });
   var rt = 0;
   W.addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { setHdr(); sync(); frame(); fitWord(); }, 120); });
-  W.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", function () { sync(); frame(); });
+  
 })();

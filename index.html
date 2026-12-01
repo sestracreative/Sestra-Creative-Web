@@ -60,7 +60,6 @@
 html{scroll-behavior:smooth;scroll-padding-top:120px}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.6;margin:0;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -359,7 +358,7 @@ footer .lock .t small{font-size:.6rem;letter-spacing:.24em;color:var(--muted)}
 @keyframes sc-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes sc-zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
 @supports (animation-timeline: view()){
-  @media (prefers-reduced-motion: no-preference){
+  @media all{
     .sec-head,.cards4>*,.work>*,.quotes>*,.plans>*,.steps4>li,.faq>*{animation:sc-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
     .hero .ph img{animation:sc-zoom linear both;animation-timeline:scroll(root);animation-range:0 90vh}
   }
@@ -417,7 +416,7 @@ h2{font-weight:300;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.18;letter
 .manifesto p em{font-style:normal;font-weight:500}
 .ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 @supports (animation-timeline: view()){
-  @media (prefers-reduced-motion: no-preference){
+  @media all{
     .manifesto p{animation:sc-rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
   }
 }
@@ -425,11 +424,6 @@ h2{font-weight:300;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.18;letter
 /* ---- patch15: el video de portada aparece con fundido sobre la foto ---- */
 .ph video{opacity:0;transition:opacity .9s ease}
 .ph video.on{opacity:1}
-.hero-play{position:absolute;right:14px;top:82px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(68,63,61,.62);color:#fff;cursor:pointer;padding:0}
-@media (max-width:860px){.hero-play{position:static;flex:none}}
-@media (min-width:861px){.hero-play{top:min(calc(100vh - 84px),calc(100% - 190px));top:min(calc(100svh - 84px),calc(100% - 190px));right:24px}}
-.hero-play:hover{background:rgba(68,63,61,.82)}
-.hero-play:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* ---- patch16: WhatsApp flotante discreto, oculto sobre la portada; solo ícono en celular ---- */
 .wa{transition:bottom .2s,opacity .25s,transform .25s}
@@ -495,8 +489,8 @@ h2{color:var(--olive-ink)}
 </style>
 <link rel="preload" as="image" href="assets/hero-dron2-poster.webp" media="(min-width: 861px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/hero-dron2-cel-poster.webp" media="(max-width: 860px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site2.css?v=1126o">
-<link rel="stylesheet" href="css/depth.css?v=1201d">
+<link rel="stylesheet" href="css/site2.css?v=1201f">
+<link rel="stylesheet" href="css/depth.css?v=1201e">
 </head>
 <body>
 
@@ -776,9 +770,9 @@ h2{color:var(--olive-ink)}
   <span>WhatsApp</span>
 </a></aside>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="js/site2.js?v=1201e" defer></script>
-<script src="js/moments.js?v=1126o" defer></script>
-<script src="js/depth.js?v=1201d" defer></script>
+<script src="js/site2.js?v=1201f" defer></script>
+<script src="js/moments.js?v=1201f" defer></script>
+<script src="js/depth.js?v=1201e" defer></script>
 <dialog class="lb" id="lb"><button class="lb-x" id="lb-x" type="button">&times;</button><button class="lb-p" id="lb-p" type="button">&lsaquo;</button><img id="lb-img" alt=""><p id="lb-cap"></p><button class="lb-n" id="lb-n" type="button">&rsaquo;</button></dialog>
 <script>
 /* ============ CONFIGURACIÓN (lo único que hay que tocar para publicar) ============ */
@@ -1271,26 +1265,15 @@ var DATA = {
   }
   function heroVideo(el, poster) {
     var small = window.matchMedia("(max-width: 860px)").matches, src = small ? CONFIG.heroVideoMobile : CONFIG.heroVideo;
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!src || (navigator.connection && navigator.connection.saveData)) return;
     var v = document.createElement("video");
     var pst = small ? CONFIG.heroPosterMobile : CONFIG.heroPoster;
     if (pst) { poster = pst; var im0 = el.querySelector("img"); if (im0) { im0.src = pst; im0.alt = lang === "en" ? "Drone view of the beach and homes in Guanacaste" : "Vista de drone de la playa y las casas en Guanacaste"; } }
     v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto"; v.poster = poster;
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.src = src;
-    v.addEventListener("error", function () { v.remove(); var b0 = document.querySelector(".hero-play"); if (b0) b0.remove(); });
+    v.addEventListener("error", function () { v.remove(); });
     v.addEventListener("playing", function () { v.classList.add("on"); });
     el.appendChild(v);
-    if (calm) {
-      var PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.4z" fill="currentColor"/></svg>';
-      var bt = document.createElement("button"); bt.type = "button"; bt.className = "hero-play";
-      var lab = function (on) { bt.setAttribute("aria-label", on ? (lang === "en" ? "Pause background video" : "Pausar video de fondo") : (lang === "en" ? "Play background video" : "Reproducir video de fondo")); bt.innerHTML = on ? PAUSE : PLAY; };
-      lab(false);
-      v.addEventListener("playing", function () { lab(true); }); v.addEventListener("pause", function () { lab(false); });
-      bt.addEventListener("click", function () { if (v.paused) { var pr = v.play(); pr && pr.catch && pr.catch(function () {}); } else { v.pause(); } });
-      var host = window.matchMedia("(max-width: 860px)").matches ? (document.querySelector("#inicio .acts") || document.getElementById("inicio") || el) : (document.getElementById("inicio") || el);
-      host.appendChild(bt);
-    }
   }
   function renderStatic() {
     var d = D();
