@@ -129,6 +129,7 @@
     lb.querySelector(".lb-x").setAttribute("aria-label", T[l].close); lb.querySelector(".lb-p").setAttribute("aria-label", T[l].prev); lb.querySelector(".lb-n").setAttribute("aria-label", T[l].next);
   }
   function lbOpen(list, i) { lbList = list; lbI = i; lbShow(); if (lb.showModal) lb.showModal(); else lb.setAttribute("open", ""); }
+  W.sestraZoom = function (src, es, en) { lbOpen([{ src: src, alt: { es: es, en: en } }], 0); };   /* para fotos que agregan otros scripts */
   function lbStep(k) { lbI = (lbI + k + lbList.length) % lbList.length; lbShow(); }
   function lbClose() { if (lb.close) lb.close(); else lb.removeAttribute("open"); }
   lb.querySelector(".lb-x").onclick = lbClose;

@@ -91,8 +91,13 @@
     var mfp = $("figure.mf-pic"), grid = $(".mf-grid");
     if (mfp && grid && !$(".dp-float", grid)) {
       var f = D.createElement("div"); f.className = "dp-float dp-only"; f.setAttribute("data-par", "-0.12");
-      f.innerHTML = '<img src="img/sm/galP.webp" alt="" loading="lazy" decoding="async">'; grid.appendChild(f);
-      var mi = $("img", mfp); if (mi) { mi.src = "img/galQ.webp"; mi.alt = lang() === "en" ? "Infinity pool terrace facing the bay at sunset" : "Terraza con piscina infinita frente a la bahía al atardecer"; }
+      f.innerHTML = '<img src="img/sm/galP.webp" alt="" loading="lazy" decoding="async">';
+      var altEs = "Dormitorio con ventilador de techo", altEn = "Bedroom with ceiling fan";
+      f.setAttribute("role", "button"); f.setAttribute("tabindex", "0"); f.setAttribute("aria-label", (lang() === "en" ? "Open photo: " + altEn : "Abrir foto: " + altEs));
+      var open = function (e) { if (!W.sestraZoom) return; e.preventDefault(); e.stopPropagation(); W.sestraZoom("img/galP.webp", altEs, altEn); };
+      f.addEventListener("click", open);
+      f.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") open(e); });
+      grid.appendChild(f);
     }
 
     // marca del pie: letras sueltas
