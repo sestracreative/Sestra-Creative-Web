@@ -425,6 +425,10 @@ h2{font-weight:300;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.18;letter
 /* ---- patch15: el video de portada aparece con fundido sobre la foto ---- */
 .ph video{opacity:0;transition:opacity .9s ease}
 .ph video.on{opacity:1}
+.hero-play{position:absolute;right:14px;bottom:14px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(68,63,61,.62);color:#fff;cursor:pointer;padding:0}
+@media (min-width:861px){.hero-play{bottom:auto;top:calc(100vh - 84px);top:calc(100svh - 84px);right:24px}}
+.hero-play:hover{background:rgba(68,63,61,.82)}
+.hero-play:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 /* ---- patch16: WhatsApp flotante discreto, oculto sobre la portada; solo ícono en celular ---- */
 .wa{transition:bottom .2s,opacity .25s,transform .25s}
@@ -495,7 +499,6 @@ h2{color:var(--olive-ink)}
 </head>
 <body>
 
-<div class="ribbon" id="ribbon" hidden><div class="wrap"><b data-i18n="ribbon.tag">EN PREPARACIÓN</b><span data-i18n="ribbon.txt">El número de WhatsApp y las fechas ocupadas todavía son de ejemplo. Lo que envíes aquí todavía no se guarda.</span></div></div>
 
 <header class="top dp-clear">
   <div class="wrap">
@@ -604,7 +607,6 @@ h2{color:var(--olive-ink)}
       <span class="eyebrow" data-i18n="pk.k">Paquetes y reserva</span><h2 data-i18n="pk.title">Elige tu paquete y mira el total.</h2>
       <p class="lead" data-i18n="pk.lead">Precios en dólares, con IVA incluido. Arma tu solicitud y te confirmamos la fecha y el total por WhatsApp; el pago se coordina después.</p>
     </div>
-    <div class="exbanner" id="exbanner" hidden><b data-i18n="pk.exb">PRECIOS DE EJEMPLO.</b> <span data-i18n="pk.ext">Son valores de prueba, no las tarifas finales de Sestra Creative.</span></div>
 
     <div class="cfg" id="reservar">
       <form class="steps" id="form" novalidate>
@@ -680,7 +682,7 @@ h2{color:var(--olive-ink)}
       </form>
 
       <aside class="sum" id="sum" aria-live="polite" aria-label="Resumen de tu solicitud">
-        <h3><span data-i18n="sum.title">Tu solicitud</span><span class="badge-ex" id="sum-ex" hidden data-i18n="badge.ex">Ejemplo</span></h3>
+        <h3><span data-i18n="sum.title">Tu solicitud</span></h3>
         <dl id="sum-lines"></dl>
         <div class="tot"><span data-i18n="sum.total">Total estimado</span><b id="sum-total">&mdash;</b></div>
         <p class="small" id="sum-iva"></p>
@@ -773,7 +775,7 @@ h2{color:var(--olive-ink)}
   <span>WhatsApp</span>
 </a></aside>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="js/site2.js?v=1201a" defer></script>
+<script src="js/site2.js?v=1201b" defer></script>
 <script src="js/moments.js?v=1126o" defer></script>
 <script src="js/depth.js?v=1126o" defer></script>
 <dialog class="lb" id="lb"><button class="lb-x" id="lb-x" type="button">&times;</button><button class="lb-p" id="lb-p" type="button">&lsaquo;</button><img id="lb-img" alt=""><p id="lb-cap"></p><button class="lb-n" id="lb-n" type="button">&rsaquo;</button></dialog>
@@ -1268,15 +1270,25 @@ var DATA = {
   }
   function heroVideo(el, poster) {
     var small = window.matchMedia("(max-width: 860px)").matches, src = small ? CONFIG.heroVideoMobile : CONFIG.heroVideo;
-    if (!src || window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData)) return;
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!src || (navigator.connection && navigator.connection.saveData)) return;
     var v = document.createElement("video");
     var pst = small ? CONFIG.heroPosterMobile : CONFIG.heroPoster;
     if (pst) { poster = pst; var im0 = el.querySelector("img"); if (im0) { im0.src = pst; im0.alt = lang === "en" ? "Drone view of the beach and homes in Guanacaste" : "Vista de drone de la playa y las casas en Guanacaste"; } }
-    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto"; v.poster = poster;
+    v.muted = true; v.loop = true; v.autoplay = !calm; v.playsInline = true; v.preload = calm ? "none" : "auto"; v.poster = poster;
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.src = src;
-    v.addEventListener("error", function () { v.remove(); });
+    v.addEventListener("error", function () { v.remove(); var b0 = document.querySelector(".hero-play"); if (b0) b0.remove(); });
     v.addEventListener("playing", function () { v.classList.add("on"); });
     el.appendChild(v);
+    if (calm) {
+      var PLAY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>', PAUSE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.4z" fill="currentColor"/></svg>';
+      var bt = document.createElement("button"); bt.type = "button"; bt.className = "hero-play";
+      var lab = function (on) { bt.setAttribute("aria-label", on ? (lang === "en" ? "Pause background video" : "Pausar video de fondo") : (lang === "en" ? "Play background video" : "Reproducir video de fondo")); bt.innerHTML = on ? PAUSE : PLAY; };
+      lab(false);
+      bt.addEventListener("click", function () { if (v.paused) { v.preload = "auto"; var pr = v.play(); pr && pr.catch && pr.catch(function () {}); lab(true); } else { v.pause(); lab(false); } });
+      var host = window.matchMedia("(min-width: 861px)").matches ? (document.getElementById("inicio") || el) : el;
+      host.appendChild(bt);
+    }
   }
   function renderStatic() {
     var d = D();
@@ -1660,7 +1672,7 @@ var DATA = {
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) { el.setAttribute("placeholder", t(el.getAttribute("data-i18n-ph"))); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.lang === l)); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-wa]"), function (a) { bindWa(a, t("wa.generic")); });
-    $("ribbon").hidden = !CONFIG.exampleMode; $("exbanner").hidden = !CONFIG.exampleMode; $("sum-ex").hidden = !CONFIG.exampleMode;
+    ["ribbon", "exbanner", "sum-ex"].forEach(function (id) { var e = $(id); if (e) e.hidden = !CONFIG.exampleMode; });
     renderStatic(); renderPkgs(); renderExtras(); renderZone(); renderSlots(); renderCal(); renderSum();
     if (lastResult) showResult(lastResult.kind, lastResult.p, lastResult.c);
   }
