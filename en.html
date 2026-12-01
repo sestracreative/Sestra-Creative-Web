@@ -1276,7 +1276,7 @@ var DATA = {
     var v = document.createElement("video");
     var pst = small ? CONFIG.heroPosterMobile : CONFIG.heroPoster;
     if (pst) { poster = pst; var im0 = el.querySelector("img"); if (im0) { im0.src = pst; im0.alt = lang === "en" ? "Drone view of the beach and homes in Guanacaste" : "Vista de drone de la playa y las casas en Guanacaste"; } }
-    v.muted = true; v.loop = true; v.autoplay = !calm; v.playsInline = true; v.preload = calm ? "none" : "auto"; v.poster = poster;
+    v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true; v.preload = "auto"; v.poster = poster;
     v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.setAttribute("aria-hidden", "true"); v.src = src;
     v.addEventListener("error", function () { v.remove(); var b0 = document.querySelector(".hero-play"); if (b0) b0.remove(); });
     v.addEventListener("playing", function () { v.classList.add("on"); });
@@ -1286,7 +1286,8 @@ var DATA = {
       var bt = document.createElement("button"); bt.type = "button"; bt.className = "hero-play";
       var lab = function (on) { bt.setAttribute("aria-label", on ? (lang === "en" ? "Pause background video" : "Pausar video de fondo") : (lang === "en" ? "Play background video" : "Reproducir video de fondo")); bt.innerHTML = on ? PAUSE : PLAY; };
       lab(false);
-      bt.addEventListener("click", function () { if (v.paused) { v.preload = "auto"; var pr = v.play(); pr && pr.catch && pr.catch(function () {}); lab(true); } else { v.pause(); lab(false); } });
+      v.addEventListener("playing", function () { lab(true); }); v.addEventListener("pause", function () { lab(false); });
+      bt.addEventListener("click", function () { if (v.paused) { var pr = v.play(); pr && pr.catch && pr.catch(function () {}); } else { v.pause(); } });
       var host = window.matchMedia("(max-width: 860px)").matches ? (document.querySelector("#inicio .acts") || document.getElementById("inicio") || el) : (document.getElementById("inicio") || el);
       host.appendChild(bt);
     }
