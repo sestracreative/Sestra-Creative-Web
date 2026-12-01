@@ -401,7 +401,7 @@
         if (!e.isIntersecting) return;
         var el = e.target; el.classList.add("dp-in"); io.unobserve(el);
         if (el.classList.contains("dp-stat")) count(el);
-        if (el.id === "ad-ba") sweep(el);
+        if (el.id === "bfa-ba") sweep(el);
         if (el.tagName === "VIDEO" && el.dataset.src && !el.src) { el.src = el.dataset.src; el.play && el.play().catch(function () {}); }
       });
     }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
@@ -409,7 +409,7 @@
     $$("figure.quote, .ab-copy, .ab-people .person, article.plan, a.need, .sec-head, .dp-up").forEach(function (g, i) {
       if (g.dataset.dp) return; g.dataset.dp = 1; if (!g.classList.contains("dp-up")) { g.classList.add("dp-up"); g.style.setProperty("--d", ((i % 3) * 0.1) + "s"); } io.observe(g);
     });
-    var ba = $("#ad-ba"); if (ba && !ba.dataset.dp) { ba.dataset.dp = 1; io.observe(ba); }
+    var ba = $("#bfa-ba"); if (ba && !ba.dataset.dp) { ba.dataset.dp = 1; io.observe(ba); }
     var fw = $("footer .ft-word"); if (fw && !fw.dataset.dpo) { fw.dataset.dpo = 1; io.observe(fw); }
     
   }

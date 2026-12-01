@@ -232,34 +232,34 @@
   function modes(c) { return c.raw ? [["raw", "mag"], ["hdr", "mag"]] : [["hdr", "mag"]]; }
   function buildCompare() {
     var por = $("portafolio"); if (!por) return;
-    var s = mk("section", "ad"); s.id = "antes-despues"; s.setAttribute("aria-labelledby", "ad-t");
-    s.innerHTML = '<div class="wrap"><div class="sec-head ad-head"><span class="eyebrow" id="ad-k"></span><h2 id="ad-t"></h2><p class="lead" id="ad-l"></p></div>' +
-      '<div class="ad-box"><div class="ad-groups batabs" id="ad-g" role="group"></div><div class="cmp-th" id="ad-th" role="group"></div>' +
-      '<div class="ba ph has-img" id="ad-ba"></div></div></div>';
+    var s = mk("section", "bfa"); s.id = "antes-despues"; s.setAttribute("aria-labelledby", "bfa-t");
+    s.innerHTML = '<div class="wrap"><div class="sec-head bfa-head"><span class="eyebrow" id="bfa-k"></span><h2 id="bfa-t"></h2><p class="lead" id="bfa-l"></p></div>' +
+      '<div class="bfa-box"><div class="bfa-groups batabs" id="bfa-g" role="group"></div><div class="cmp-th" id="bfa-th" role="group"></div>' +
+      '<div class="ba ph has-img" id="bfa-ba"></div></div></div>';
     por.parentNode.insertBefore(s, por.nextSibling);
   }
   function setPos(v) {
-    pos = Math.max(0, Math.min(100, +v)); var b = $("ad-ba"); if (!b) return;
+    pos = Math.max(0, Math.min(100, +v)); var b = $("bfa-ba"); if (!b) return;
     b.style.setProperty("--p", pos + "%"); var r = b.querySelector("input"); if (r && +r.value !== pos) r.value = pos;
-    var ab = $("ad-ab"); if (ab && ab.children.length === 2) { ab.children[0].setAttribute("aria-pressed", String(pos >= 75)); ab.children[1].setAttribute("aria-pressed", String(pos <= 25)); }
+    var ab = $("bfa-ab"); if (ab && ab.children.length === 2) { ab.children[0].setAttribute("aria-pressed", String(pos >= 75)); ab.children[1].setAttribute("aria-pressed", String(pos <= 25)); }
   }
   function drawCompare() {
-    if (!$("ad-ba")) return;
+    if (!$("bfa-ba")) return;
     var l = L(), t = T[l], list = items(); if (ci >= list.length) ci = 0;
     var c = list[ci], ms = modes(c); if (!mode || !ms.some(function (m) { return m.join() === mode.join(); })) mode = ms[0];
-    $("ad-k").textContent = t.adK; $("ad-t").textContent = t.adT; $("ad-l").textContent = t.adL;
+    $("bfa-k").textContent = t.adK; $("bfa-t").textContent = t.adT; $("bfa-l").textContent = t.adL;
     var nIn = CMP.filter(function (x) { return x.g === "in"; }).length, nEx = CMP.length - nIn;
-    $("ad-g").innerHTML = '<button type="button" data-g="in" aria-pressed="' + (cg === "in") + '">' + t.gIn + '</button><button type="button" data-g="ex" aria-pressed="' + (cg === "ex") + '">' + t.gEx + "</button>";
-    Array.prototype.forEach.call($("ad-g").children, function (b) { b.onclick = function () { if (cg !== b.dataset.g) { cg = b.dataset.g; ci = 0; mode = null; drawCompare(); } }; });
-    var th = $("ad-th"); th.setAttribute("aria-label", t.pick);
+    $("bfa-g").innerHTML = '<button type="button" data-g="in" aria-pressed="' + (cg === "in") + '">' + t.gIn + '</button><button type="button" data-g="ex" aria-pressed="' + (cg === "ex") + '">' + t.gEx + "</button>";
+    Array.prototype.forEach.call($("bfa-g").children, function (b) { b.onclick = function () { if (cg !== b.dataset.g) { cg = b.dataset.g; ci = 0; mode = null; drawCompare(); } }; });
+    var th = $("bfa-th"); th.setAttribute("aria-label", t.pick);
     th.innerHTML = list.map(function (q, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === ci) + '" aria-label="' + esc(q.name[l]) + '"><img src="' + q.th + '"' + SS(q.th) + ' alt="' + esc(q.name[l]) + '" decoding="async"></button>'; }).join("");
     Array.prototype.forEach.call(th.children, function (b) { b.onclick = function () { ci = +b.dataset.i; mode = null; drawCompare(); }; });
-    var a = mode[0], b = mode[1], ba = $("ad-ba");
+    var a = mode[0], b = mode[1], ba = $("bfa-ba");
     ba.innerHTML = '<img alt="' + esc(c.name[l] + ": " + t[a]) + '" src="' + c[a] + '"' + SS(c[a]) + ' decoding="async"><div class="ba-top"><img alt="' + esc(c.name[l] + ": " + t[b]) + '" src="' + c[b] + '"' + SS(c[b]) + ' decoding="async"></div><div class="ba-bar"></div>' +
-      (c.raw ? '<div class="l l1 ad-left" role="group" aria-label="' + esc(t.cmpTo) + '"><button type="button" data-a="raw" aria-pressed="' + (a === "raw") + '">' + t.raw + '</button><button type="button" data-a="hdr" aria-pressed="' + (a === "hdr") + '">' + t.hdr + "</button></div>" : '<span class="l l1">' + t[a] + "</span>") +
+      (c.raw ? '<div class="l l1 bfa-left" role="group" aria-label="' + esc(t.cmpTo) + '"><button type="button" data-a="raw" aria-pressed="' + (a === "raw") + '">' + t.raw + '</button><button type="button" data-a="hdr" aria-pressed="' + (a === "hdr") + '">' + t.hdr + "</button></div>" : '<span class="l l1">' + t[a] + "</span>") +
       '<span class="l l2">' + t[b] + '</span><input type="range" min="0" max="100" value="' + pos + '" aria-label="' + esc(t.slider + ": " + t[a] + " / " + t[b]) + '">';
     ba.querySelector("input").addEventListener("input", function (e) { setPos(e.target.value); });
-    Array.prototype.forEach.call(ba.querySelectorAll(".ad-left button"), function (x) { x.onclick = function (e) { e.stopPropagation(); if (mode[0] !== x.dataset.a) { mode = [x.dataset.a, "mag"]; drawCompare(); } }; });
+    Array.prototype.forEach.call(ba.querySelectorAll(".bfa-left button"), function (x) { x.onclick = function (e) { e.stopPropagation(); if (mode[0] !== x.dataset.a) { mode = [x.dataset.a, "mag"]; drawCompare(); } }; });
     setPos(pos);
   }
 
@@ -409,10 +409,10 @@
   function autoCompare() {
     if (!W.requestAnimationFrame) return;
     var box = $("antes-despues"); if (!box) return;
-    var ba = $("ad-ba");   /* solo se pausa si se toca el deslizador, no al cambiar de foto */
-    ["pointerdown", "touchstart", "keydown", "input"].forEach(function (ev) { ba.addEventListener(ev, function (e) { if (!(e.target.closest && e.target.closest(".ad-left"))) adPause(); }, { passive: true }); });
+    var ba = $("bfa-ba");   /* solo se pausa si se toca el deslizador, no al cambiar de foto */
+    ["pointerdown", "touchstart", "keydown", "input"].forEach(function (ev) { ba.addEventListener(ev, function (e) { if (!(e.target.closest && e.target.closest(".bfa-left"))) adPause(); }, { passive: true }); });
     var vis = false;
-    if ("IntersectionObserver" in W) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }, { threshold: 0.35 }).observe($("ad-ba"));
+    if ("IntersectionObserver" in W) new IntersectionObserver(function (en) { vis = en[0].isIntersecting; }, { threshold: 0.35 }).observe($("bfa-ba"));
     var segs = [[90, 1700], [90, 1100], [10, 2300], [10, 1400], [50, 1300], [50, 900]]   /* solo el 80 % central */, si = 0, t0 = 0, from = pos;
     function tick(now) {
       if (!t0) t0 = now;
@@ -448,12 +448,12 @@
       f.appendChild(b);
     });
     Array.prototype.forEach.call(D.querySelectorAll(".pk-zoom"), function (b) { b.setAttribute("aria-label", T[L()].open); });
-    var ba = $("ad-ba");
-    if (ba && !ba.querySelector(".ad-zoom")) {   /* el comparador ya recibe el arrastre: lleva su propio botón */
-      var z = mk("button", "ad-zoom", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'); z.type = "button";
+    var ba = $("bfa-ba");
+    if (ba && !ba.querySelector(".bfa-zoom")) {   /* el comparador ya recibe el arrastre: lleva su propio botón */
+      var z = mk("button", "bfa-zoom", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>'); z.type = "button";
       ba.appendChild(z);
     }
-    var z2 = ba && ba.querySelector(".ad-zoom");
+    var z2 = ba && ba.querySelector(".bfa-zoom");
     if (z2) {
       z2.setAttribute("aria-label", t.open);
       z2.onclick = function (e) { e.preventDefault(); e.stopPropagation(); var l = L(), c = items()[ci], ms = mode || ["hdr", "mag"], tt = T[l];

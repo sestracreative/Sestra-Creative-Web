@@ -97,8 +97,8 @@ html.dp .dp-up{opacity:0;transform:translateY(26px);transition:opacity .8s var(-
 html.dp .dp-up.dp-in{opacity:1;transform:none}
 
 /* ---------- 8. Antes / después con profundidad ---------- */
-html.dp #ad-ba{border-radius:16px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7);overflow:hidden}
-html.dp #ad-ba .ba-bar{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 24px rgba(0,0,0,.35)}
+html.dp #bfa-ba{border-radius:16px;box-shadow:0 50px 100px -40px rgba(0,0,0,.7);overflow:hidden}
+html.dp #bfa-ba .ba-bar{box-shadow:0 0 0 1px rgba(255,255,255,.25),0 0 24px rgba(0,0,0,.35)}
 html.dp .cmp-th button{transition:transform .35s var(--dp-ease),box-shadow .35s}
 html.dp .cmp-th button:hover{transform:translateY(-3px);box-shadow:var(--dp-sh-2)}
 
@@ -332,8 +332,8 @@ html.dp #process li{background:rgba(255,255,255,.07);border:1px solid rgba(255,2
 html.dp #faqs details{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)!important;border-radius:16px;padding:0 16px;margin-bottom:10px;transition:background .3s}
 html.dp #faqs details[open]{background:rgba(255,255,255,.12)}
 /* antes/después: controles de vidrio */
-html.dp .batabs button,html.dp #ad-g button{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;color:#FAF8F5!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-html.dp .batabs button[aria-pressed="true"],html.dp .batabs button.on,html.dp #ad-g button.on,html.dp #ad-g button[aria-selected="true"]{background:#FAF8F5!important;color:#2F2B29!important}
+html.dp .batabs button,html.dp #bfa-g button{border-radius:999px!important;background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.22)!important;color:#FAF8F5!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.dp .batabs button[aria-pressed="true"],html.dp .batabs button.on,html.dp #bfa-g button.on,html.dp #bfa-g button[aria-selected="true"]{background:#FAF8F5!important;color:#2F2B29!important}
 html.dp .ba .l,html.dp .ba-top + .l{border-radius:999px}
 /* contacto: tarjeta de vidrio */
 html.dp .contact .ct-left{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:clamp(20px,3vw,32px);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
