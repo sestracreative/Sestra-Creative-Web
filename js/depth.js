@@ -45,10 +45,6 @@
   /* ---------- piezas nuevas ---------- */
   function build() {
     var x = t();
-    // portada: indicador de scroll
-    var hero = $("#inicio");
-    if (hero && !$(".dp-cue", hero)) { var c = D.createElement("div"); c.className = "dp-cue dp-only"; c.setAttribute("aria-hidden", "true"); hero.appendChild(c); }
-
     // cinta de servicios + fotos (después del manifiesto)
     var mq = $("#dp-marq");
     if (!mq) { mq = D.createElement("section"); mq.id = "dp-marq"; mq.className = "dp-marq dp-only"; mq.setAttribute("aria-hidden", "true"); var mf = $(".manifesto"); mf.parentNode.insertBefore(mq, mf.nextSibling); }
