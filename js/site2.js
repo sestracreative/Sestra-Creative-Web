@@ -217,7 +217,8 @@
   }
 
   /* ---------- 2. antes y después ---------- */
-  function P(i, g, es, en) { return { g: g, name: A(es, en), raw: null, hdr: IMG + "rev-" + i + ".webp", mag: IMG + "est-" + i + ".webp", th: IMG + "th-" + i + ".webp" }; }
+  function P(i, g, es, en) { return { g: g, name: A(es, en), raw: RAW[i] ? IMG + "raw-" + i + ".webp" : null, hdr: IMG + "rev-" + i + ".webp", mag: IMG + "est-" + i + ".webp", th: IMG + "th-" + i + ".webp" }; }
+  var RAW = { "00": 1, "01": 1, "02": 1, "04": 1, "06": 1 };   /* parejas con foto sin editar: img/raw-XX.webp */
   var CMP = [];
   if (PH.baRaw && PH.baStd && PH.baEd) CMP.push({ g: "in", name: A("Sala", "Living room"), raw: PH.baRaw, hdr: PH.baStd, mag: PH.baEd, th: PH.baEd });
   CMP.push(P("00", "in", "Cocina y comedor", "Kitchen and dining"), P("02", "in", "Habitación con vista al mar", "Bedroom with ocean view"),
