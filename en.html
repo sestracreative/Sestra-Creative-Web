@@ -425,8 +425,9 @@ h2{font-weight:300;font-size:clamp(1.65rem,3.6vw,2.6rem);line-height:1.18;letter
 /* ---- patch15: el video de portada aparece con fundido sobre la foto ---- */
 .ph video{opacity:0;transition:opacity .9s ease}
 .ph video.on{opacity:1}
-.hero-play{position:absolute;right:14px;bottom:14px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(68,63,61,.62);color:#fff;cursor:pointer;padding:0}
-@media (min-width:861px){.hero-play{bottom:auto;top:calc(100vh - 84px);top:calc(100svh - 84px);right:24px}}
+.hero-play{position:absolute;right:14px;top:82px;z-index:3;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:4px;background:rgba(68,63,61,.62);color:#fff;cursor:pointer;padding:0}
+@media (max-width:860px){.hero-play{position:static;flex:none}}
+@media (min-width:861px){.hero-play{top:min(calc(100vh - 84px),calc(100% - 190px));top:min(calc(100svh - 84px),calc(100% - 190px));right:24px}}
 .hero-play:hover{background:rgba(68,63,61,.82)}
 .hero-play:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
@@ -1286,7 +1287,7 @@ var DATA = {
       var lab = function (on) { bt.setAttribute("aria-label", on ? (lang === "en" ? "Pause background video" : "Pausar video de fondo") : (lang === "en" ? "Play background video" : "Reproducir video de fondo")); bt.innerHTML = on ? PAUSE : PLAY; };
       lab(false);
       bt.addEventListener("click", function () { if (v.paused) { v.preload = "auto"; var pr = v.play(); pr && pr.catch && pr.catch(function () {}); lab(true); } else { v.pause(); lab(false); } });
-      var host = window.matchMedia("(min-width: 861px)").matches ? (document.getElementById("inicio") || el) : el;
+      var host = window.matchMedia("(max-width: 860px)").matches ? (document.querySelector("#inicio .acts") || document.getElementById("inicio") || el) : (document.getElementById("inicio") || el);
       host.appendChild(bt);
     }
   }
