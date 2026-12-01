@@ -24,7 +24,6 @@
       bPrev: "Fotos anteriores", bNext: "Más fotos", bandL: "Detalles con estilo revista",
       mfAlt: "Sala con ventanales frente al mar, luz de atardecer",
       opAlt: ["Vista aérea de una casa de tejas entre los árboles", "Vista aérea de una piscina y su jardín"],
-      opSoon: "<b>Próximamente:</b> galerías de stock de Guanacaste listas para tus anuncios y redes.",
       opH3: "¿Prefieres una propuesta a tu medida?",
       mf: "Para un administrador, las fotos venden dos veces: a los huéspedes que reservan y a los dueños que te confían su propiedad. Por eso las hacemos con <em>luz real y cada espacio en orden</em>, con entrega en 1 a 3 días hábiles.",
       proof: "Según Airbnb, los anuncios con fotos profesionales reciben en promedio 19 % más reservas.", proofSrc: "Fuente: Airbnb, 2025",
@@ -62,7 +61,6 @@
       bPrev: "Previous photos", bNext: "More photos", bandL: "Magazine-style details",
       mfAlt: "Living room with floor-to-ceiling windows facing the ocean, sunset light",
       opAlt: ["Aerial view of a tile-roof house among the trees", "Aerial view of a pool and garden"],
-      opSoon: "<b>Coming soon:</b> Guanacaste stock galleries ready for your ads and social media.",
       opH3: "Prefer a tailored proposal?",
       mf: "For a property manager, photos sell twice: to the guests who book and to the owners who trust you with their homes. That's why we shoot with <em>real light and every space in order</em>, with delivery in 1 to 3 business days.",
       proof: "According to Airbnb, listings with professional photos get 19% more bookings on average.", proofSrc: "Source: Airbnb, 2025",
@@ -253,7 +251,7 @@
     $("ad-g").innerHTML = '<button type="button" data-g="in" aria-pressed="' + (cg === "in") + '">' + t.gIn + '</button><button type="button" data-g="ex" aria-pressed="' + (cg === "ex") + '">' + t.gEx + "</button>";
     Array.prototype.forEach.call($("ad-g").children, function (b) { b.onclick = function () { if (cg !== b.dataset.g) { cg = b.dataset.g; ci = 0; mode = null; drawCompare(); } }; });
     var th = $("ad-th"); th.setAttribute("aria-label", t.pick);
-    th.innerHTML = list.map(function (q, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === ci) + '" aria-label="' + esc(q.name[l]) + '"><img src="' + q.th + '"' + SS(q.th) + ' alt="" decoding="async"></button>'; }).join("");
+    th.innerHTML = list.map(function (q, i) { return '<button type="button" data-i="' + i + '" aria-pressed="' + (i === ci) + '" aria-label="' + esc(q.name[l]) + '"><img src="' + q.th + '"' + SS(q.th) + ' alt="' + esc(q.name[l]) + '" decoding="async"></button>'; }).join("");
     Array.prototype.forEach.call(th.children, function (b) { b.onclick = function () { ci = +b.dataset.i; mode = null; drawCompare(); }; });
     var a = mode[0], b = mode[1], ba = $("ad-ba");
     ba.innerHTML = '<img alt="' + esc(c.name[l] + ": " + t[a]) + '" src="' + c[a] + '"' + SS(c[a]) + ' decoding="async"><div class="ba-top"><img alt="' + esc(c.name[l] + ": " + t[b]) + '" src="' + c[b] + '"' + SS(c[b]) + ' decoding="async"></div><div class="ba-bar"></div>' +
@@ -342,7 +340,7 @@
     var w = s.querySelector(".wrap"), form = $("opform"), calc = s.querySelector(".calc"), plans = $("plans"), head = s.querySelector(".sec-head"); if (!form) return;
     if (calc) calc.hidden = true;                                   /* calculadora de noches: quitada */
     var pl = $("planes"); if (pl) pl.hidden = true;                 /* Planes se une a esta sección */
-    if (plans && head) { head.parentNode.insertBefore(plans, head.nextSibling); var soon = mk("p", "op-soon"); soon.id = "op-soon"; plans.parentNode.insertBefore(soon, plans.nextSibling); }
+    if (plans && head) { head.parentNode.insertBefore(plans, head.nextSibling); }
     var g = mk("div", "op-grid"), left = mk("div", "op-left"), fig = mk("figure", "op-pics");
     var h3 = mk("h3", "op-h3"); h3.id = "op-h3"; left.appendChild(h3);
     /* video del drone en la marina (DJI_0292 de 7,5 a 16,5 s, cuadros reales a 30 fps, fundido de 1 s para que el bucle no salte); se reproduce solo cuando se ve */
@@ -357,7 +355,6 @@
   }
   function drawOperators() {
     var t = T[L()], f = D.querySelector(".op-pics img.a"); if (f) f.alt = t.opAlt[0];
-    if ($("op-soon")) $("op-soon").innerHTML = t.opSoon;
     if ($("op-h3")) $("op-h3").textContent = t.opH3;
   }
 
@@ -376,8 +373,8 @@
       var ic = mk("span", "soc-ic", ICO[k]); var sr = mk("span", "sr-only"); sr.textContent = label + ": ";
       row.insertBefore(sr, row.firstChild); row.insertBefore(ic, row.firstChild);
       row.classList.add("soc");
-      if (k === "web" && row.tagName !== "A" && !/(^|\.)sestracreative\.com$/.test(location.hostname) && false) {   /* sin enlace: el dominio aún no está conectado y en el dominio sería un enlace a la misma página */
-        var a = mk("a", row.className); a.href = "https://sestracreative.com"; a.target = "_blank"; a.rel = "noopener";
+      if (k === "web" && row.tagName !== "A") {
+        var a = mk("a", row.className); a.href = L() === "en" ? "/en" : "/";
         while (row.firstChild) a.appendChild(row.firstChild); a.removeAttribute("style"); row.parentNode.replaceChild(a, row);
       }
     });
