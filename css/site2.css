@@ -913,7 +913,6 @@ a.need .need-ic{width:44px;height:44px}
 
 /* Video: fotos en las tarjetas, con marca de video */
 .pkgs.c-video .pk-ph,.pkgs.c-mixto .pk-ph{position:relative}
-.pkgs.c-video .pk-ph::after,.pkgs.c-mixto .pk-ph::after{content:"";position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(20,18,17,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7l8 5-8 5z' fill='%23fff'/%3E%3C/svg%3E") center/20px no-repeat;backdrop-filter:blur(4px);pointer-events:none}
 
 /* Solo servicios digitales: tarjetas como las de fotos */
 .pkgs.c-none{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
