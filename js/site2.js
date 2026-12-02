@@ -326,11 +326,28 @@
   PKG_PH.v3 = [IMG + "est-06.webp", A("Sala de billar con ventanales frente al mar", "Billiards room with windows facing the ocean")];
   PKG_PH.v4 = [IMG + "vd3.webp", A("Bahía y bosque seco desde el drone", "Bay and dry forest from the drone")];
   PKG_PH.m1 = PKG_PH.f1; PKG_PH.m2 = PKG_PH.f2; PKG_PH.m3 = PKG_PH.f3;
+  /* misma escena en las dos ediciones: estilo revista (est-XX) y HDR clásico (rev-XX) */
+  var PKG_HDR = {
+    f1: [IMG + "rev-00.webp", A("Cocina y comedor abiertos, edición HDR clásica", "Open kitchen and dining area, classic HDR edit")],
+    f2: [IMG + "rev-01.webp", A("Patio con piscina al atardecer, edición HDR clásica", "Pool courtyard at dusk, classic HDR edit")],
+    f3: [IMG + "rev-06.webp", A("Sala de billar frente al mar, edición HDR clásica", "Billiards room facing the ocean, classic HDR edit")]
+  };
+  PKG_HDR.m1 = PKG_HDR.f1; PKG_HDR.m2 = PKG_HDR.f2; PKG_HDR.m3 = PKG_HDR.f3;
+  var PKG_MAG = {
+    f1: [IMG + "est-00.webp", A("Cocina y comedor abiertos, edición estilo revista", "Open kitchen and dining area, magazine-style edit")],
+    f2: [IMG + "est-01.webp", A("Patio con piscina al atardecer, edición estilo revista", "Pool courtyard at dusk, magazine-style edit")],
+    f3: [IMG + "est-06.webp", A("Sala de billar frente al mar, edición estilo revista", "Billiards room facing the ocean, magazine-style edit")]
+  };
+  PKG_MAG.m1 = PKG_MAG.f1; PKG_MAG.m2 = PKG_MAG.f2; PKG_MAG.m3 = PKG_MAG.f3;
+  function pkgPhoto(v) {
+    var st = D.querySelector('#pk-sty input[name="pksty"]:checked'), k = st ? st.value : "mag";
+    return (k === "hdr" ? PKG_HDR[v] : PKG_MAG[v]) || PKG_PH[v];
+  }
   function decoratePkgs() {
     var box = $("pkgs"); if (!box) return; var l = L();
     Array.prototype.forEach.call(box.querySelectorAll(".opt"), function (lab) {
       var inp = lab.querySelector("input"); if (!inp || lab.querySelector(".pk-ph")) return;
-      var p = PKG_PH[inp.value]; if (!p) return;
+      var p = pkgPhoto(inp.value); if (!p) return;
       var f = mk("span", "pk-ph", '<img src="' + p[0] + '"' + SS(p[0]) + ' alt="' + esc(p[1][l]) + '" loading="lazy" decoding="async">');
       lab.insertBefore(f, inp.nextSibling);
     });
