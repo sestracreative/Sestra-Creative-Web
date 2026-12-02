@@ -324,7 +324,7 @@
   PKG_PH.v1 = [IMG + "est-02.webp", A("Habitación con vista al mar al atardecer", "Bedroom with sunset ocean view")];
   PKG_PH.v2 = [IMG + "vd0.webp", A("Playa de Guanacaste desde el drone", "Guanacaste beach from the drone")];
   PKG_PH.v3 = [IMG + "est-06.webp", A("Sala de billar con ventanales frente al mar", "Billiards room with windows facing the ocean")];
-  PKG_PH.v4 = [IMG + "vd3.webp", A("Bahía y bosque seco desde el drone", "Bay and dry forest from the drone")];
+  PKG_PH.v4 = [IMG + "galB.webp", A("Piscina y jardín de una casa desde el drone", "A home's pool and garden from the drone")];
   PKG_PH.m1 = PKG_PH.f1; PKG_PH.m2 = PKG_PH.f2; PKG_PH.m3 = PKG_PH.f3;
   /* misma escena en las dos ediciones: estilo revista (est-XX) y HDR clásico (rev-XX) */
   var PKG_HDR = { f1: PKG_PH.f1, f2: PKG_PH.f2, f3: PKG_PH.f3 };
