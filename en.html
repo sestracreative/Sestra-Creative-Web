@@ -779,9 +779,9 @@ h2{color:var(--olive-ink)}
 var CONFIG = {
   exampleMode: false,         // true = precios, disponibilidad y WhatsApp son de ejemplo (muestra avisos). Cambiar a false al publicar.
   whatsapp: "50687100430",    // WhatsApp de Domi, con código de país, sin + ni espacios.
-  endpoint: "",               // URL del Apps Script (web app) que guarda la reserva en Google Sheets. Vacío = modo demostración.
+  endpoint: "https://script.google.com/macros/s/AKfycbyuGQX0gNgPNwaR3-lVB7jeXSPXxv1MBOdafS_VBWUQvP-gS_V1Sxfaxq8QOO_x3mw9rw/exec",               // URL del Apps Script (web app) que guarda la reserva en Google Sheets. Vacío = modo demostración.
   blockedDates: [],           // fechas ocupadas a mano, formato "2026-12-24". Se suman a las que lleguen de la hoja.
-  availabilityUrl: "",        // normalmente la misma URL del Apps Script (GET devuelve {"blocked":["2026-11-05",...]}).
+  availabilityUrl: "https://script.google.com/macros/s/AKfycbyuGQX0gNgPNwaR3-lVB7jeXSPXxv1MBOdafS_VBWUQvP-gS_V1Sxfaxq8QOO_x3mw9rw/exec",        // normalmente la misma URL del Apps Script (GET devuelve {"blocked":["2026-11-05",...]}).
   ivaMode: "included",        // "tbd" (sin definir) | "included" (IVA incluido) | "extra" (+13 %)
   ivaRate: 0.13,
   minLeadDays: 2,             // días mínimos entre hoy y la sesión
