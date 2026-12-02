@@ -327,11 +327,7 @@
   PKG_PH.v4 = [IMG + "vd3.webp", A("Bahía y bosque seco desde el drone", "Bay and dry forest from the drone")];
   PKG_PH.m1 = PKG_PH.f1; PKG_PH.m2 = PKG_PH.f2; PKG_PH.m3 = PKG_PH.f3;
   /* misma escena en las dos ediciones: estilo revista (est-XX) y HDR clásico (rev-XX) */
-  var PKG_HDR = {
-    f1: [IMG + "rev-00.webp", A("Cocina y comedor abiertos, edición HDR clásica", "Open kitchen and dining area, classic HDR edit")],
-    f2: [IMG + "rev-01.webp", A("Patio con piscina al atardecer, edición HDR clásica", "Pool courtyard at dusk, classic HDR edit")],
-    f3: [IMG + "rev-06.webp", A("Sala de billar frente al mar, edición HDR clásica", "Billiards room facing the ocean, classic HDR edit")]
-  };
+  var PKG_HDR = { f1: PKG_PH.f1, f2: PKG_PH.f2, f3: PKG_PH.f3 };
   PKG_HDR.m1 = PKG_HDR.f1; PKG_HDR.m2 = PKG_HDR.f2; PKG_HDR.m3 = PKG_HDR.f3;
   var PKG_MAG = {
     f1: [IMG + "est-00.webp", A("Cocina y comedor abiertos, edición estilo revista", "Open kitchen and dining area, magazine-style edit")],
